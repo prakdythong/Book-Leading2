@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+/* GENERAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    padding: 40px 20px;
+}
+
+/* BORROWING MANAGEMENT SECTION */
+.borrowing-management {
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+/* HEADER */
+.borrowing-management h2 {
+    font-size: 28px;
+    color: #243447;
+    margin-bottom: 10px;
+}
+
+.borrowing-management > p {
+    font-size: 14px;
+    color: #7b8490;
+    margin-bottom: 30px;
+}
+
+/* FORM GRID */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+/* FORM GROUP */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #344054;
+    margin-bottom: 8px;
+}
+
+/* INPUT AND SELECT */
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    background-color: #fff;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+/* INPUT FOCUS */
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* PLACEHOLDER */
+.form-group input::placeholder {
+    color: #a0a8b3;
+}
+
+/* DISABLED INPUT */
+.form-group input:disabled {
+    background-color: #f2f4f7;
+    color: #98a2b3;
+    cursor: not-allowed;
+}
+
+/* BUTTON AREA */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+/* SAVE BUTTON */
+.add-btn {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.add-btn:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* RESET BUTTON */
+.reset-btn {
+    background-color: #e5e7eb;
+    color: #374151;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.reset-btn:hover {
+    background-color: #d1d5db;
+}
+
+/* TABLET RESPONSIVE */
+@media (max-width: 768px) {
+    .borrowing-management {
+        padding: 25px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 480px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .borrowing-management {
+        padding: 20px;
+    }
+
+    .borrowing-management h2 {
+        font-size: 23px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<section class="borrowing-management">
+
+    <h2>Borrowing Management</h2>
+    <p>Manage book borrowing transactions and returns.</p>
+
+    <form id="borrowingForm">
+
+        <input type="hidden" id="borrowingID">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Borrowing ID</label>
+                <input type="text" placeholder="Auto-generated" disabled>
+            </div>
+
+            <div class="form-group">
+                <label>Borrower ID</label>
+                <input type="text" id="borrowerID"
+                    placeholder="Enter borrower ID" required>
+            </div>
+
+            <div class="form-group">
+                <label>Borrower Name</label>
+                <input type="text" id="borrowerName"
+                    placeholder="Enter borrower name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Book ID</label>
+                <input type="text" id="bookID"
+                    placeholder="Enter book ID" required>
+            </div>
+
+            <div class="form-group">
+                <label>Book Title</label>
+                <input type="text" id="bookTitle"
+                    placeholder="Enter book title" required>
+            </div>
+
+            <div class="form-group">
+                <label>Borrow Date</label>
+                <input type="date" id="borrowDate" required>
+            </div>
+
+            <div class="form-group">
+                <label>Due Date</label>
+                <input type="date" id="dueDate" required>
+            </div>
+
+            <div class="form-group">
+                <label>Return Date</label>
+                <input type="date" id="returnDate">
+            </div>
+
+            <div class="form-group">
+                <label>Borrowing Status</label>
+                <select id="borrowingStatus">
+                    <option value="Borrowed">Borrowed</option>
+                    <option value="Returned">Returned</option>
+                    <option value="Overdue">Overdue</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Processed By</label>
+                <input type="text" id="processedBy"
+                    placeholder="Enter staff name">
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="add-btn">
+                Save Borrowing
+            </button>
+
+            <button type="reset" class="reset-btn">
+                Clear Form
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+</body>
+</html>
